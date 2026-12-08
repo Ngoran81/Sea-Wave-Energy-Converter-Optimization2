@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<meta content="Kouassi Ngoran Abel" name="author"/>
+<title>Sea-Wave Energy Converter Optimization</title>
+<style>
+:root{--ink:#16242c;--muted:#60717b;--line:#dbe3e7;--paper:#fff;--wash:#f4f7f8;--accent:#0b6678;--navy:#0c2d3a;--max:980px;--read:860px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--wash);color:var(--ink)}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.72;font-size:16.5px;background:var(--wash)}
+body>h2,body>h3,body>p,body>ul,body>ol,body>figure,body>table,body>div{max-width:var(--read);margin-left:auto;margin-right:auto}
+header#title-block-header{max-width:none;margin:0 0 52px;padding:58px max(28px,calc((100vw - var(--max))/2));background:linear-gradient(120deg,#0b2936,#104454);color:#fff;border-bottom:4px solid #16839a}
+header h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.45rem,4.3vw,4rem);font-weight:700;line-height:1.05;letter-spacing:-.025em;margin:0 0 24px;max-width:820px}
+header p.author{display:inline-block;margin:0 22px 8px 0;color:#dceaf0;font-size:.94rem}header .date{display:block;margin-top:12px;color:#fff;font-size:.9rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+header:after{content:"";display:block;margin-top:20px;color:#a9c7d1;font-size:.82rem;letter-spacing:.03em}
+h2,h3{scroll-margin-top:28px;color:var(--navy);font-family:Georgia,"Times New Roman",serif}h2{font-size:1.75rem;line-height:1.25;margin-top:64px;padding-top:18px;border-top:1px solid var(--line)}h3{font-size:1.22rem;margin-top:36px}
+p,ul,ol{margin-top:15px;margin-bottom:15px}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+#contents{border-top:0;margin-top:0}#contents+ul{max-width:var(--max);columns:2;column-gap:50px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px 32px 28px 52px;box-shadow:0 6px 24px rgba(17,46,58,.045)}#contents+ul li{break-inside:avoid;margin:.28rem 0}#contents+ul ul{columns:1;margin:.2rem 0 .7rem;padding-left:20px}
+figure{margin-top:34px!important;margin-bottom:42px!important;text-align:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:0 6px 22px rgba(17,46,58,.045)}img{max-width:100%;height:auto;border-radius:5px}figcaption,em{color:var(--muted)}
+.table-wrap{max-width:var(--max);overflow-x:auto;margin:28px auto 38px;background:#fff;border:1px solid var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;font-size:.91rem;margin:0}caption{text-align:left;font-weight:700;padding:15px 18px;background:#edf4f6;color:#173b49}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f8fafb;white-space:nowrap}tbody tr:last-child td{border-bottom:0}
+.eq{position:relative;margin:20px auto;max-width:760px;padding:17px 68px 17px 24px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:7px;text-align:center;font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.12rem;overflow-x:auto}.eq .no{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-family:Inter,Arial,sans-serif;font-size:.82rem;color:var(--muted)}.eq .frac{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.15;margin:0 .15em}.eq .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em .12em}.eq .frac>span:last-child{padding:.12em .2em 0}.eq sub,.eq sup{font-size:.72em}
+code{background:#edf2f4;padding:.12em .32em;border-radius:4px}blockquote{border-left:3px solid var(--accent);margin:20px auto;padding:4px 18px;color:var(--muted)}
+@media(max-width:760px){body{font-size:16px}header#title-block-header{padding:42px 20px}header h1{font-size:2.5rem}body>h2,body>h3,body>p,body>ul,body>ol,body>figure,body>table,body>div{margin-left:18px;margin-right:18px}#contents+ul{columns:1;padding-left:40px;margin-left:18px;margin-right:18px}.eq{padding:15px 52px 15px 14px;font-size:1rem}h2{margin-top:48px}.table-wrap{margin-left:18px;margin-right:18px}}
+@media print{html,body{background:#fff}header#title-block-header{background:#fff;color:#000;padding:20px 0;border-bottom:1px solid #aaa}header p.author,header .date,header:after{color:#333}.table-wrap,figure{box-shadow:none}a{color:#000}}
+
+/* Professional academic refinements */
+.professional-authors{
+  display:grid !important;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px 18px !important;
+  max-width:1050px;
+  margin-top:24px !important;
+}
+.professional-authors .author-name{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:9px 12px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:8px;
+  background:rgba(255,255,255,.055);
+  text-align:center;
+  font-size:.96rem;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+.academic-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 20px;
+  margin-top:18px;
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.82);
+  font-size:.88rem;
+}
+.academic-meta span:not(:last-child)::after{
+  content:"";
+  display:inline-block;
+  width:3px;height:3px;border-radius:50%;
+  background:rgba(255,255,255,.45);
+  margin-left:20px;
+  vertical-align:middle;
+}
+.equation{
+  position:relative;
+  margin:22px 0;
+  padding:18px 72px 18px 24px;
+  border:1px solid #d9e3e8;
+  border-left:3px solid var(--accent);
+  border-radius:8px;
+  background:#fbfcfd;
+  overflow-x:auto;
+}
+.equation .math{
+  display:block;
+  text-align:center;
+  font-family:"STIX Two Math","Cambria Math","Times New Roman",serif;
+  font-size:1.15rem;
+  line-height:1.8;
+  white-space:nowrap;
+}
+.equation .eqno{
+  position:absolute;
+  right:20px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#61727c;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:.92rem;
+}
+.math sub{font-size:.72em;vertical-align:-.25em}
+.math sup{font-size:.72em}
+.math .frac{
+  display:inline-grid;
+  grid-template-rows:auto auto;
+  vertical-align:middle;
+  text-align:center;
+  line-height:1.15;
+  margin:0 .15em;
+}
+.math .frac > span:first-child{border-bottom:1px solid currentColor;padding:0 .25em .12em}
+.math .frac > span:last-child{padding:.12em .25em 0}
+section, h2, h3{scroll-margin-top:24px}
+h3{border-bottom:1px solid #e4eaed;padding-bottom:8px}
+@media(max-width:850px){
+  .professional-authors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .professional-authors .author-name:last-child{grid-column:1/-1;justify-self:center;min-width:220px}
+  .academic-meta{display:grid;gap:7px}
+  .academic-meta span::after{display:none !important}
+}
+@media(max-width:520px){
+  .professional-authors{grid-template-columns:1fr}
+  .professional-authors .author-name:last-child{grid-column:auto;justify-self:stretch;min-width:0}
+  .equation{padding:16px 48px 16px 14px}
+}
+
+
+/* Final publication polish */
+.team-block{margin-top:26px}
+.meta-label,.detail-label{
+  display:block;
+  margin-bottom:8px;
+  color:rgba(255,255,255,.68);
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+.project-details{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin-top:22px;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.2);
+}
+.detail-item{
+  min-height:72px;
+  padding:12px 14px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:8px;
+  background:rgba(255,255,255,.045);
+}
+.detail-item strong{display:block;color:#fff;font-size:.94rem;line-height:1.35}
+.detail-item.instructor{
+  border-color:rgba(255,255,255,.30);
+  background:rgba(255,255,255,.085);
+}
+.equation-wide .math{font-size:1.02rem}
+.operator-stack{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  vertical-align:middle;
+  line-height:1;
+  margin-right:.35em;
+}
+.operator-stack small{font-size:.62em;margin-top:.18em}
+@media(max-width:900px){
+  .project-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .project-details{grid-template-columns:1fr}
+}
+
+
+/* Web-native equation presentation */
+.equation,
+.equation-wide{
+  position:relative;
+  margin:18px 0 26px;
+  padding:10px 18px !important;
+  border:0 !important;
+  border-left:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  overflow-x:auto;
+}
+.equation .math,
+.equation-wide .math{
+  display:block;
+  width:max-content;
+  min-width:100%;
+  text-align:center;
+  font-family:"STIX Two Math","Cambria Math","Times New Roman",serif;
+  font-size:1.13rem;
+  line-height:1.75;
+  color:#102f3c;
+  white-space:nowrap;
+}
+.equation-wide .math{font-size:1.02rem}
+.eqno{display:none !important}
+
+
+.clean-list{margin:12px 0 18px;padding-left:1.35rem}
+.clean-list li{margin:8px 0;line-height:1.7}
+
+
+/* Compact professional technical-report layout */
+:root{
+  --reading: 980px;
+  --text-size: 16px;
+}
+body{
+  font-size:var(--text-size) !important;
+  line-height:1.65 !important;
+}
+body > h2,
+body > h3,
+body > p,
+body > ul,
+body > ol,
+body > figure,
+body > table,
+body > div:not(header):not(#title-block-header){
+  max-width:var(--reading) !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+h2{
+  font-size:1.72rem !important;
+  line-height:1.22 !important;
+  margin-top:46px !important;
+  margin-bottom:18px !important;
+  padding-bottom:10px !important;
+}
+h3{
+  font-size:1.28rem !important;
+  line-height:1.28 !important;
+  margin-top:34px !important;
+  margin-bottom:14px !important;
+  padding-bottom:7px !important;
+}
+p{
+  margin-top:9px !important;
+  margin-bottom:12px !important;
+  line-height:1.68 !important;
+}
+.clean-list,
+body > ul,
+body > ol{
+  box-sizing:border-box;
+  padding-left:1.5rem !important;
+  margin-top:8px !important;
+  margin-bottom:16px !important;
+}
+.clean-list li,
+body > ul > li,
+body > ol > li{
+  margin:5px 0 !important;
+  padding-left:.15rem;
+  line-height:1.62 !important;
+}
+.equation,
+.equation-wide{
+  box-sizing:border-box;
+  margin:12px auto 18px !important;
+  padding:5px 12px !important;
+  min-height:0 !important;
+}
+.equation .math,
+.equation-wide .math{
+  font-size:1.02rem !important;
+  line-height:1.45 !important;
+}
+table{
+  font-size:.92rem !important;
+  margin-top:14px !important;
+  margin-bottom:24px !important;
+}
+figure{
+  margin-top:20px !important;
+  margin-bottom:28px !important;
+}
+#contents{
+  margin-top:28px !important;
+  margin-bottom:38px !important;
+}
+@media(max-width:1040px){
+  body > h2,
+  body > h3,
+  body > p,
+  body > ul,
+  body > ol,
+  body > figure,
+  body > table,
+  body > div:not(header):not(#title-block-header){
+    width:auto !important;
+    max-width:none !important;
+    margin-left:24px !important;
+    margin-right:24px !important;
+  }
+}
+@media(max-width:600px){
+  body{font-size:15px !important}
+  h2{font-size:1.48rem !important;margin-top:38px !important}
+  h3{font-size:1.18rem !important;margin-top:28px !important}
+  .equation .math,.equation-wide .math{font-size:.95rem !important}
+  body > h2,body > h3,body > p,body > ul,body > ol,body > figure,body > table,
+  body > div:not(header):not(#title-block-header){
+    margin-left:16px !important;
+    margin-right:16px !important;
+  }
+}
+
+
+/* Unified mathematical typesetting across the entire report */
+.math-display{
+  box-sizing:border-box;
+  width:100%;
+  max-width:820px;
+  margin:12px auto 18px;
+  padding:4px 14px;
+  overflow-x:auto;
+  text-align:center;
+}
+.math-display .math{
+  display:inline-block;
+  min-width:0;
+  width:auto;
+  color:#102f3c;
+  font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  font-size:1.04rem;
+  font-weight:400;
+  line-height:1.55;
+  white-space:nowrap;
+}
+.math-display .frac,
+.equation .frac,
+.equation-wide .frac{
+  display:inline-grid;
+  grid-template-rows:auto auto;
+  vertical-align:middle;
+  text-align:center;
+  line-height:1.08;
+  margin:0 .16em;
+}
+.math-display .frac > span:first-child,
+.equation .frac > span:first-child,
+.equation-wide .frac > span:first-child{
+  border-bottom:1px solid currentColor;
+  padding:0 .26em .11em;
+}
+.math-display .frac > span:last-child,
+.equation .frac > span:last-child,
+.equation-wide .frac > span:last-child{
+  padding:.11em .26em 0;
+}
+.math-display sub,.equation sub,.equation-wide sub{
+  font-size:.72em;
+  vertical-align:-.28em;
+}
+.math-display sup,.equation sup,.equation-wide sup{
+  font-size:.72em;
+  vertical-align:.48em;
+}
+.equation,.equation-wide{
+  width:100% !important;
+  max-width:820px !important;
+  margin:12px auto 18px !important;
+  padding:4px 14px !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  text-align:center !important;
+  overflow-x:auto !important;
+}
+.equation .math,.equation-wide .math{
+  display:inline-block !important;
+  min-width:0 !important;
+  width:auto !important;
+  font-family:"Cambria Math","STIX Two Math","Times New Roman",serif !important;
+  font-size:1.04rem !important;
+  font-weight:400 !important;
+  line-height:1.55 !important;
+  white-space:nowrap !important;
+  color:#102f3c !important;
+}
+@media(max-width:600px){
+  .math-display,.equation,.equation-wide{
+    margin:10px auto 15px !important;
+    padding:3px 6px !important;
+  }
+  .math-display .math,.equation .math,.equation-wide .math{
+    font-size:.96rem !important;
+  }
+}
+
+
+.objective-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:820px!important;margin:10px auto 18px!important}
+.objective-grid .math-display{margin:0!important;padding:7px 8px!important;border:1px solid #e1e7ea!important;border-radius:7px!important;background:#fbfcfd!important}
+@media(max-width:650px){.objective-grid{grid-template-columns:1fr}}
+
+
+/* FINAL MATH OVERRIDE */
+.math-display{max-width:820px!important;margin:10px auto 16px!important;padding:3px 10px!important;text-align:center!important;overflow-x:auto!important}.math-display .math{display:inline-block!important;width:auto!important;min-width:0!important;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif!important;font-size:1.02rem!important;line-height:1.5!important;white-space:nowrap!important;color:#102f3c!important}.objective-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important;max-width:820px!important;margin:10px auto 18px!important}.objective-grid .math-display{margin:0!important;border:1px solid #e1e7ea!important;border-radius:7px!important;background:#fbfcfd!important;padding:8px!important}@media(max-width:650px){.objective-grid{grid-template-columns:1fr!important}}
+</style>
+<meta content="Sea-Wave Energy Converter Optimization — MAE 598 project report, Arizona State University, September 2026." name="description"/></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Sea-Wave Energy Converter Optimization</h1>
+<div class="team-block">
+  <div class="meta-label">Authors</div>
+  <div class="authors professional-authors">
+    <span class="author-name">Wei Lu</span>
+    <span class="author-name">Kouassi Ngoran Abel</span>
+    <span class="author-name">YenChun Pan</span>
+    <span class="author-name">Romeo Anderson Konadu</span>
+    <span class="author-name">Aaldin Kesavan Helen</span>
+  </div>
+</div>
+<div class="project-details" aria-label="Project information">
+  <div class="detail-item"><span class="detail-label">Institution</span><strong>Arizona State University (ASU)</strong></div>
+  <div class="detail-item"><span class="detail-label">Department</span><strong>Mechanical Engineering</strong></div>
+  <div class="detail-item"><span class="detail-label">Course</span><strong>MAE 598</strong></div>
+  <div class="detail-item instructor"><span class="detail-label">Instructor</span><strong>Prof. Yi Ren</strong></div>
+</div>
+<p class="date">September 2026</p>
+</header>
+
+<!-- Converted from the supplied PDF for web use. The PDF source was not modified. Text is preserved from extraction; figures use the user-supplied images. -->
+
+
+
+
+
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#1-introduction">1 Introduction</a></li>
+<li><a href="#2-problem-classification">2 Problem
+Classification</a></li>
+<li><a href="#3-assumptions">3 Assumptions</a></li>
+<li><a href="#4-mathematical-formulation">4 Mathematical Formulation</a>
+<ul>
+<li><a href="#41-device-architecture">4.1 Device Architecture</a></li>
+</ul></li>
+<li><a href="#5-system-description">5 System Description</a>
+<ul>
+<li><a href="#51-design-variables">5.1 Design Variables</a></li>
+<li><a href="#52-environmental-variables">5.2 Environmental
+Variables</a></li>
+</ul></li>
+<li><a href="#6-constraints">6 Constraints</a>
+<ul>
+<li><a href="#61-mechanical-constraints">6.1 Mechanical
+Constraints</a></li>
+<li><a href="#62-electrical-constraints">6.2 Electrical
+Constraints</a></li>
+<li><a href="#63-thermal-constraints">6.3 Thermal Constraints</a></li>
+<li><a href="#64-magnetic-constraints">6.4 Magnetic Constraints</a></li>
+<li><a href="#65-mass-constraint">6.5 Mass Constraint</a></li>
+<li><a href="#66-cost-constraint">6.6 Cost Constraint</a></li>
+<li><a href="#67-geometric-constraints">6.7 Geometric
+Constraints</a></li>
+</ul></li>
+<li><a href="#7-buoy-design-methodology">7 Buoy Design Methodology</a>
+<ul>
+<li><a href="#71-hydrodynamic-pressure">7.1 Hydrodynamic
+Pressure</a></li>
+<li><a href="#72-structural-thickness">7.2 Structural Thickness</a></li>
+<li><a href="#73-buoy-mass">7.3 Buoy Mass</a></li>
+<li><a href="#74-buoy-structural-sizing-and-cost">7.4 Buoy Structural
+Sizing and Cost</a></li>
+<li><a href="#75-manufacturing-cost">7.5 Manufacturing Cost</a></li>
+<li><a href="#76-float-equation">7.6 Float Equation</a></li>
+</ul></li>
+<li><a href="#8-linear-permanent-magnet-generator">8 Linear
+Permanent-Magnet Generator</a></li>
+<li><a href="#9-fundamental-generator-equation">9 Fundamental Generator
+Equation</a></li>
+<li><a href="#10-sinusoidal-wave-motion">10 Sinusoidal Wave
+Motion</a></li>
+<li><a href="#11-simplified-linear-generator-model">11 Simplified Linear
+Generator Model</a></li>
+<li><a href="#12-electrical-power">12 Electrical Power</a></li>
+<li><a href="#13-total-mass">13 Total mass</a></li>
+<li><a href="#14-total-cost">14 Total Cost</a></li>
+<li><a href="#15-multi-objective-optimization">15 Multi-Objective
+Optimization</a></li>
+<li><a href="#16-expanded-objective-function">16 Expanded Objective
+Function</a></li>
+<li><a href="#17-solution-methodology">17 Solution Methodology</a>
+<ul>
+<li><a href="#171-solver-setup">17.1 Solver setup</a></li>
+<li><a href="#172-multi-start--warm-start-robustness">17.2 Multi-start /
+warm-start robustness</a></li>
+<li><a href="#173-handling-the-integer-variable-n">17.3 Handling the
+integer variable N</a></li>
+<li><a href="#174-weighted-sum-vs-ε-constraint">17.4 Weighted sum
+vs. ε-constraint</a></li>
+<li><a href="#175-independent-cross-validation">17.5 Independent
+cross-validation</a></li>
+</ul></li>
+<li><a href="#18-results-and-interpretation">18 Results and
+Interpretation</a>
+<ul>
+<li><a href="#181-weighted-sum-sweep">18.1 Weighted-sum sweep</a></li>
+<li><a href="#182-ε-constraint-sweep">18.2 ε-constraint sweep</a></li>
+<li><a href="#183-which-constraints-actually-bind">18.3 Which
+constraints actually bind</a></li>
+<li><a href="#184-sensitivity-check-on-the-electrical-closure">18.4
+Sensitivity check on the electrical closure</a></li>
+</ul></li>
+<li><a href="#19-code-and-reproducibility">19 Code and
+Reproducibility</a>
+<ul>
+<li><a href="#191-structure">19.1 Structure</a></li>
+<li><a href="#192-full-source">19.2 Full source</a></li>
+</ul></li>
+<li><a href="#20-prototype-budget-and-build-considerations">20 Prototype
+Budget and Build Considerations</a></li>
+<li><a href="#21-conclusion">21 Conclusion</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+<h2 id="list-of-figures">List of Figures</h2>
+<ol type="1">
+<li><strong>Device schematic</strong> — heaving buoy, translator,
+permanent magnets, and stator/coil linear generator. (Figure 1)</li>
+<li><strong>Power vs. mass and power vs. cost</strong> — weighted-sum
+and ε-constraint optimization results. (Figure 2)</li>
+</ol>
+<h2 id="list-of-tables">List of Tables</h2>
+<ol type="1">
+<li>Decision variables and types.</li>
+<li>Closure assumptions added to make the report’s formulation
+numerically solvable.</li>
+<li>Decision-variable bounds used in the NLP.</li>
+<li>Constraint set, each written as <code>g(x) ≥ 0</code>.</li>
+<li>Weighted-sum sweep: the two distinct designs it reaches after
+integer-<code>N</code> polishing.</li>
+<li>ε-constraint sweep: unique designs after integer-<code>N</code>
+polishing.</li>
+</ol>
+<h2 id="introduction">1 Introduction</h2>
+<p>Wave Energy Converters (WEC) present a promising renewable energy
+technology for capturing marine energy. The primary challenge lies in
+balancing electrical power generation with structural survival and
+economic viability. This study formulates a multi-objective optimization
+framework to maximize generated electrical power while minimizing
+structural mass and material cost.</p>
+<h2 id="problem-classification">2 Problem Classification</h2>
+<p>This is a multi-objective, nonconvex nonlinear program (NLP). -
+Nonlinear: The translator motion is approximated as prescribed
+sinusoidal heave motion. Under this assumption, the electrical power and
+structural performance become nonlinear functions of the design
+variables. The resulting objective function and several constraints are
+therefore nonlinear (ratios and powers of the decision variables). -
+Nonconvex: this implicit coupling, combined with the buckling
+constraint’s 1/R dependence, means none of the feasible sets or sublevel
+sets are guaranteed convex. - Decision Variable: Six decision variables
+are continuous, and one of it is integer so the base formulation is not
+a MILP or combinatorial problem; it would become a mixed-integer
+nonlinear program (MINLP) if a discrete variable (e.g., magnet grade or
+hull material choice) were added. - Multi-objective: power, mass, and
+cost genuinely conflict; no single design dominates all three, hence the
+objective function must contain all of those quantities. Once (λ1 , λ2 ,
+λ3 ) and the sea-state distribution are fixed, each individual
+scalarized subproblem handed to the solver is a nonconvex NLP; the full
+design problem is the multi-objective problem that this family of NLPs
+is used to explore. The model was independently validated using SciPy’s
+SLSQP solver, which implements the same under- lying SQP method, before
+finalizing the MATLAB implementation, to confirm the formulation
+converges reliably and produces physically sensible designs.</p>
+<h2 id="assumptions">3 Assumptions</h2>
+<p>To simplify the optimization problem and make it solvable, several assumptions are made.</p>
+<ul class="clean-list">
+<li><strong>1-Degree of Freedom:</strong> The buoy is assumed to move only vertically, simplifying the problem to a two-dimensional vibration analysis without energy loss due to sideways motion or pitch.</li>
+<li><strong>Incompressible water:</strong> The surrounding seawater is assumed to be incompressible, with hydrostatic pressure transmitted uniformly to the outer surface of the cylindrical float.</li>
+<li><strong>Negligible resistance in wires:</strong> The internal resistance of the generator coil is assumed negligible compared with the load resistance <i>R</i><sub>L</sub>. Internal copper losses are neglected, and the induced EMF is assumed to appear entirely across the load.</li>
+<li><strong>Sinusoidal sea-wave motion:</strong> The incoming sea wave is approximated as sinusoidal:</li>
+</ul>
+<div class="math-display"><span class="math"><i>x</i>(t) = <i>A</i> sin(&omega;t)</span></div>
+<ul class="clean-list"><li><strong>Linear wave generator:</strong> The magnetic flux gradient is assumed constant and represented by</li></ul>
+<div class="math-display"><span class="math"><i>K</i><sub>c</sub> = <i>N</i><span class="frac"><span>d&Phi;</span><span>d<i>x</i></span></span></span></div>
+<h2 id="mathematical-formulation">4 Mathematical Formulation</h2>
+<h3 id="device-architecture">4.1 Device Architecture</h3>
+<p>Figure 1 shows the device concept. As the buoy heaves with the
+incoming waves, the translator – carrying a stack of permanent magnets –
+reciprocates through a fixed stator wound with copper coils, inducing an
+EMF and generating electricity directly from the linear motion. This is
+the same basic architecture used in several full-scale point-absorber
+demonstrations, notably the Uppsala University Lysekil project [3].</p>
+<figure>
+<img alt="Device schematic: heaving buoy, translator, permanent magnets, and stator/coil linear generator." src="device-schematic.webp"/>
+<figcaption aria-hidden="true">Device schematic: heaving buoy,
+translator, permanent magnets, and stator/coil linear
+generator.</figcaption>
+</figure>
+<p><em>Figure 1: Device schematic: heaving buoy, translator, permanent
+magnets, and stator/coil linear generator.</em></p>
+<h2 id="system-description">5 System Description</h2>
+<h3 id="design-variables">5.1 Design Variables</h3>
+<p>The wave energy conversion system consists of a buoy and a linear electromagnetic generator. The vertical motion of the buoy causes relative motion between the translator and the coil, resulting in a change in magnetic flux and the generation of an induced voltage. Let</p><div class="math-display"><span class="math"><i>x</i>(t) = vertical displacement of the buoy/translator</span></div><div class="math-display"><span class="math"><i>v</i>(t) = x&#775;(t) = translator velocity</span></div><div class="math-display"><span class="math"><i>B</i>(x) = magnetic flux density seen by the coil</span></div><div class="math-display"><span class="math"><i>N</i> = number of turns in the coil</span></div><div class="math-display"><span class="math">&phi;(x) = magnetic flux through one coil</span></div><div class="math-display"><span class="math"><i>e</i>(t) = induced voltage</span></div><p>The design is described by seven decision variables, collected as <strong>x = [R<sub>b</sub>, t<sub>s</sub>, H<sub>b</sub>, N, B, g, R<sub>L</sub>]<sup>T</sup></strong> and summarized in Table 1.</p><div class="table-wrap"><table><caption>Table 1: Decision variables and types.</caption><thead><tr><th>Symbol</th><th>Description</th><th>Units</th><th>Variable Type</th></tr></thead><tbody><tr><td>Rb</td><td>Buoy radius</td><td>m</td><td>Continuous</td></tr><tr><td>ts</td><td>Hull shell wall thickness</td><td>m</td><td>Continuous</td></tr><tr><td>Hb</td><td>Buoy height</td><td>m</td><td>Continuous</td></tr><tr><td>N</td><td>number of coil turns</td><td>– (turns)</td><td>Integer</td></tr><tr><td>B</td><td>Magnetic flux density</td><td>T</td><td>Continuous</td></tr><tr><td>g</td><td>Magnet–coil air gap</td><td>m</td><td>Continuous</td></tr><tr><td>RL</td><td>External load resistance</td><td>Ω</td><td>Continuous</td></tr></tbody></table></div>
+<h3 id="environmental-variables">5.2 Environmental Variables</h3><p>The wave amplitude and wave frequency should generally be treated as environmental inputs rather than freely selectable design variables:</p>
+<div class="math-display"><span class="math"><i>A</i> = <i>A</i><sub>wave</sub></span></div>
+<p>and</p><div class="math-display"><span class="math">&omega; = &omega;<sub>wave</sub></span></div>
+<p>The designer should therefore optimize the system so that it extracts the maximum possible energy from the available wave conditions.</p><h2 id="constraints">6 Constraints</h2>
+<p>The optimization problem is subject to mechanical, electrical,
+thermal, magnetic, geometric, mass, and cost constraints.</p>
+<h3 id="mechanical-constraints">6.1 Mechanical Constraints</h3><p>The displacement must remain within the allowable generator stroke:</p><div class="math-display"><span class="math">|<i>x</i>(t)| &le; <i>x</i><sub>max</sub></span></div><p>The velocity must satisfy</p><div class="math-display"><span class="math">|x&#775;(t)| &le; <i>v</i><sub>max</sub></span></div><p>The acceleration must satisfy</p><div class="math-display"><span class="math">|x&#776;(t)| &le; <i>a</i><sub>max</sub></span></div><h3 id="electrical-constraints">6.2 Electrical Constraints</h3><p>The generated voltage must satisfy</p><div class="math-display"><span class="math"><i>V</i><sub>max</sub> &le; <i>V</i><sub>rated</sub></span></div><p>The generator current must satisfy</p><div class="math-display"><span class="math"><i>I</i><sub>max</sub> &le; <i>I</i><sub>rated</sub></span></div><h3 id="thermal-constraints">6.3 Thermal Constraints</h3><p>The coil temperature must remain below the allowable operating temperature:</p><div class="math-display"><span class="math"><i>T</i><sub>coil</sub> &le; <i>T</i><sub>max</sub></span></div><p>The current density must satisfy</p><div class="math-display"><span class="math"><i>J</i><sub>current</sub> &le; <i>J</i><sub>max</sub></span></div><h3 id="magnetic-constraints">6.4 Magnetic Constraints</h3><p>The magnetic flux density must remain below the allowable magnetic saturation limit:</p><div class="math-display"><span class="math"><i>B</i> &le; <i>B</i><sub>max</sub></span></div><p>The flux gradient can similarly be constrained by</p><div class="math-display"><span class="math">|<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>| &le; (<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>)<sub>max</sub></span></div><h3 id="mass-constraint">6.5 Mass Constraint</h3><p>If there is a maximum allowable system mass,</p><div class="math-display"><span class="math"><i>M</i><sub>total</sub> &le; <i>M</i><sub>max</sub></span></div><h3 id="cost-constraint">6.6 Cost Constraint</h3><p>If the project has a fixed budget,</p><div class="math-display"><span class="math"><i>C</i><sub>total</sub> &le; <i>C</i><sub>max</sub></span></div><h3 id="geometric-constraints">6.7 Geometric Constraints</h3><p>The buoy diameter and height may be constrained by</p><div class="math-display"><span class="math"><i>D</i><sub>min</sub> &le; <i>D</i><sub>b</sub> &le; <i>D</i><sub>max</sub></span></div><p>and</p><div class="math-display"><span class="math"><i>H</i><sub>min</sub> &le; <i>H</i><sub>b</sub> &le; <i>H</i><sub>max</sub></span></div><p>The number of coil turns must satisfy</p><div class="math-display"><span class="math"><i>N</i><sub>min</sub> &le; <i>N</i> &le; <i>N</i><sub>max</sub></span></div><p>The load resistance must satisfy</p><div class="math-display"><span class="math"><i>R</i><sub>L</sub> &gt; 0</span></div><h2 id="buoy-design-methodology">7 Buoy Design Methodology</h2>
+<h3 id="hydrodynamic-pressure">7.1 Hydrodynamic Pressure</h3><p>The surrounding seawater is assumed to be incompressible with constant density &rho;<sub>w</sub>, and the ocean current velocity <i>U</i> is assumed constant. The drag coefficient of the cylindrical buoy is taken as a constant <i>C</i><sub>D</sub>. The equivalent hydrodynamic pressure acting on the buoy surface is</p><div class="math-display"><span class="math"><i>P</i><sub>w</sub> = <span class="frac"><span>1</span><span>2</span></span>&rho;<sub>w</sub><i>U</i><sup>2</sup><i>C</i><sub>D</sub></span></div><p>where</p><ul class="clean-list"><li>&rho;<sub>w</sub> is the seawater density,</li><li><i>U</i> is the current velocity, and</li><li><i>C</i><sub>D</sub> is the drag coefficient.</li></ul><h3 id="structural-thickness">7.2 Structural Thickness</h3><p>The buoy is modeled as a thin-walled cylindrical shell subjected to an external pressure <i>P</i><sub>w</sub>. The hoop stress is</p><div class="math-display"><span class="math">&sigma;<sub>allowable</sub> = <span class="frac"><span><i>P</i><sub>w</sub><i>R</i><sub>b</sub></span><span><i>t</i><sub>s</sub></span></span></span></div><p>To prevent yielding,</p><div class="math-display"><span class="math">&sigma;<sub>allowable</sub> &le; <span class="frac"><span>&sigma;<sub>yield</sub></span><span><i>FS</i></span></span></span></div><p>where &sigma;<sub>yield</sub> is the material yield strength and <i>FS</i> is the safety factor.</p><p>Therefore,</p><div class="math-display"><span class="math"><i>t</i><sub>s</sub> &ge; <span class="frac"><span><i>P</i><sub>w</sub><i>R</i><sub>b</sub><i>FS</i></span><span>&sigma;<sub>yield</sub></span></span></span></div><p>This equation determines the minimum shell thickness required for the buoy.</p><h3 id="buoy-mass">7.3 Buoy Mass</h3>
+<p>Once the shell thickness is determined, the shell volume is</p><div class="math-display"><span class="math"><i>V</i><sub>s</sub> = &pi;<i>H</i><sub>b</sub>(2<i>R</i><sub>b</sub><i>t</i><sub>s</sub> &minus; <i>t</i><sub>s</sub><sup>2</sup>)</span></div><p>where <i>H</i><sub>b</sub> is the height of the buoy. The buoy mass is</p><div class="math-display"><span class="math"><i>m</i> = &rho;<sub>poly</sub><i>V</i><sub>s</sub></span></div><p>Under the report’s simplifying mass assumption,</p><div class="math-display"><span class="math"><i>m</i><sub>total</sub> = &rho;<sub>poly</sub>&pi;<i>H</i><sub>b</sub>(2<i>R</i><sub>b</sub><i>t</i><sub>s</sub> &minus; <i>t</i><sub>s</sub><sup>2</sup>)</span></div><p>where &rho;<sub>poly</sub> is the density of the buoy material.</p>
+<h3 id="buoy-structural-sizing-and-cost">7.4 Buoy Structural Sizing and
+Cost</h3>
+<p>The buoy is modeled as a hollow cylindrical structure subjected to hydrodynamic pressure. High Density Polyethylene (HDPE) is used, with a factor of safety of 5.</p><div class="math-display"><span class="math">&sigma;<sub>yield</sub> = 21.9 MPa</span></div><div class="math-display"><span class="math"><i>E</i><sub>poly</sub> = 0.86 GPa</span></div><div class="math-display"><span class="math"><i>FS</i> = 5.0</span></div><p>The allowable stress is</p><div class="math-display"><span class="math">&sigma;<sub>allowable</sub> = <span class="frac"><span>&sigma;<sub>yield</sub></span><span><i>FS</i></span></span></span></div><p>The hydrodynamic pressure is</p><div class="math-display"><span class="math"><i>P</i><sub>w</sub> = <span class="frac"><span>1</span><span>2</span></span>&rho;<sub>w</sub><i>U</i><sup>2</sup><i>C</i><sub>D</sub></span></div><p>For seawater,</p><div class="math-display"><span class="math">&rho;<sub>w</sub> = 1025 kg/m<sup>3</sup>, &nbsp;&nbsp; <i>C</i><sub>D</sub> = 1.2</span></div><p>The hoop-stress relation is</p><div class="math-display"><span class="math">&sigma;<sub>allowable</sub> = &sigma;<sub>&theta;</sub> = <span class="frac"><span><i>P</i><sub>w</sub><i>R</i><sub>b</sub></span><span><i>t</i><sub>s</sub></span></span></span></div><p>The yielding requirement is</p><div class="math-display"><span class="math"><span class="frac"><span>&sigma;<sub>yield</sub></span><span><i>FS</i></span></span> &ge; <span class="frac"><span><i>P</i><sub>w</sub><i>R</i><sub>b</sub></span><span><i>t</i><sub>s</sub></span></span></span></div><p>Thus,</p><div class="math-display"><span class="math"><i>t</i><sub>s</sub> &ge; <span class="frac"><span><i>P</i><sub>w</sub><i>R</i><sub>b</sub><i>FS</i></span><span>&sigma;<sub>yield</sub></span></span></span></div><p>Equivalently,</p><div class="math-display"><span class="math"><span class="frac"><span><i>R</i><sub>b</sub></span><span><i>t</i><sub>s</sub></span></span> &le; <span class="frac"><span>&sigma;<sub>yield</sub></span><span><i>FS</i><i>P</i><sub>w</sub></span></span></span></div><p>The polymer volume is</p><div class="math-display"><span class="math"><i>V</i><sub>poly</sub> = &pi;<i>H</i><sub>b</sub>[<i>R</i><sub>b</sub><sup>2</sup> &minus; (<i>R</i><sub>b</sub> &minus; <i>t</i><sub>s</sub>)<sup>2</sup>]</span></div><p>which expands to</p><div class="math-display"><span class="math"><i>V</i><sub>poly</sub> = &pi;<i>H</i><sub>b</sub>(2<i>R</i><sub>b</sub><i>t</i><sub>s</sub> &minus; <i>t</i><sub>s</sub><sup>2</sup>)</span></div><p>The polymer mass and buoy material cost are</p><div class="math-display"><span class="math"><i>m</i><sub>poly</sub> = &rho;<sub>poly</sub><i>V</i><sub>poly</sub></span></div><div class="math-display"><span class="math"><i>C</i><sub>buoy</sub> = <i>m</i><sub>poly</sub><i>C</i><sub>poly</sub></span></div>
+<h3 id="manufacturing-cost">7.5 Manufacturing Cost</h3><p>Assuming the material cost is proportional to material mass,</p><div class="math-display"><span class="math"><i>C</i><sub>total</sub> = <i>C</i><sub>poly</sub><i>m</i><sub>buoy</sub> + <i>C</i><sub>generator</sub><i>m</i><sub>generator</sub> + <i>C</i><sub>poly</sub><i>m</i><sub>support</sub></span></div><p>The unit price of the polymer is $1.4/kg. The support is also polyethylene. Its volume is</p><div class="math-display"><span class="math"><i>V</i><sub>support</sub> = <span class="frac"><span>&pi;</span><span>4</span></span><i>d</i><sub>rod</sub><sup>2</sup><i>h</i><sub>rod</sub></span></div><p>and the support mass is</p><div class="math-display"><span class="math"><i>m</i><sub>support</sub> = <i>V</i><sub>support</sub>&rho;<sub>poly</sub></span></div><h3 id="float-equation">7.6 Float Equation</h3>
+<p>The buoy is assumed to float in static equilibrium, so buoyancy equals weight:</p><div class="math-display"><span class="math"><i>F</i><sub>b</sub> = <i>mg</i></span></div><p>By Archimedes’ principle,</p><div class="math-display"><span class="math"><i>F</i><sub>b</sub> = &rho;<sub>w</sub><i>g</i>&pi;<i>R</i><sub>b</sub><sup>2</sup><i>h</i><sub>d</sub></span></div><p>Combining the relations and canceling <i>g</i> gives</p><div class="math-display"><span class="math"><i>m</i> = &rho;<sub>w</sub>&pi;<i>R</i><sub>b</sub><sup>2</sup><i>h</i><sub>d</sub></span></div><p>Therefore, the draft is</p><div class="math-display"><span class="math"><i>h</i><sub>d</sub> = <span class="frac"><span><i>m</i></span><span>&rho;<sub>w</sub>&pi;<i>R</i><sub>b</sub><sup>2</sup></span></span></span></div>
+<h2 id="linear-permanent-magnet-generator">8 Linear Permanent-Magnet
+Generator</h2>
+<p>The diagram represents a linear permanent-magnet generator (LPMG)
+driven by the vertical motion of a sea-wave buoy. The buoy moves the
+translator containing permanent magnets relative to the stationary
+coils, thereby producing electrical energy. Let – x(t) = vertical
+displacement of the buoy/translator, – v(t) = ẋ(t) = translator
+velocity, – B(x) = magnetic flux density seen by the coil, – N = number
+of turns in each coil, – Φ(x) = magnetic flux through one coil, – e(t) =
+induced voltage.</p>
+<h2 id="fundamental-generator-equation">9 Fundamental Generator
+Equation</h2>
+<p>According to Faraday’s law of electromagnetic induction,</p><div class="math-display"><span class="math"><i>e</i>(t) = &minus;<i>N</i><span class="frac"><span>d&Phi;</span><span>dt</span></span></span></div><p>Since magnetic flux is a function of translator position, the chain rule gives</p><div class="math-display"><span class="math"><span class="frac"><span>d&Phi;</span><span>dt</span></span> = <span class="frac"><span>d&Phi;</span><span>d<i>x</i></span></span><span class="frac"><span>d<i>x</i></span><span>dt</span></span></span></div><p>Therefore,</p><div class="math-display"><span class="math"><i>e</i>(t) = &minus;<i>N</i><span class="frac"><span>d&Phi;(<i>x</i>)</span><span>d<i>x</i></span></span>x&#775;(t)</span></div><p>This establishes the relationship between mechanical motion and generated voltage.</p>
+<h2 id="sinusoidal-wave-motion">10 Sinusoidal Wave Motion</h2><p>If the vertical motion is approximated as sinusoidal,</p><div class="math-display"><span class="math"><i>x</i>(t) = <i>A</i> sin(&omega;t)</span></div><p>The translator velocity is</p><div class="math-display"><span class="math">x&#775;(t) = <i>A</i>&omega; cos(&omega;t)</span></div><p>Substituting into the generator equation gives</p><div class="math-display"><span class="math"><i>e</i>(t) = &minus;<i>N</i><span class="frac"><span>d&Phi;(<i>x</i>)</span><span>d<i>x</i></span></span><i>A</i>&omega; cos(&omega;t)</span></div><p>The generated voltage therefore depends on wave amplitude, wave frequency, and magnetic flux gradient.</p><h2 id="simplified-linear-generator-model">11 Simplified Linear Generator Model</h2><p>For a simplified linear model, the flux gradient is approximated as constant. Define the back-EMF constant as</p><div class="math-display"><span class="math"><i>K</i><sub>e</sub> = <i>N</i><span class="frac"><span>d&Phi;</span><span>d<i>x</i></span></span></span></div><p>The generator voltage becomes</p><div class="math-display"><span class="math"><i>e</i>(t) = &minus;<i>K</i><sub>e</sub>x&#775;(t)</span></div><p>In magnitude,</p><div class="math-display"><span class="math">|<i>e</i>(t)| = <i>K</i><sub>e</sub>|x&#775;(t)|</span></div><p>For sinusoidal motion,</p><div class="math-display"><span class="math"><i>e</i>(t) = &minus;<i>K</i><sub>e</sub><i>A</i>&omega; cos(&omega;t)</span></div><h2 id="electrical-power">12 Electrical Power</h2><p>For a resistive load <i>R</i><sub>L</sub>, the instantaneous electrical power is</p><div class="math-display"><span class="math"><i>P</i>(t) = <span class="frac"><span><i>e</i><sup>2</sup>(t)</span><span><i>R</i><sub>L</sub></span></span></span></div><p>Using <i>e</i>(t) = &minus;<i>K</i><sub>e</sub>x&#775;(t),</p><div class="math-display"><span class="math"><i>P</i>(t) = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup>x&#775;<sup>2</sup>(t)</span><span><i>R</i><sub>L</sub></span></span></span></div><p>For sinusoidal motion,</p><div class="math-display"><span class="math">x&#775;(t) = <i>A</i>&omega; cos(&omega;t)</span></div><div class="math-display"><span class="math"><i>P</i>(t) = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup>&omega;<sup>2</sup></span><span><i>R</i><sub>L</sub></span></span> cos<sup>2</sup>(&omega;t)</span></div><p>Over one wave period <i>T</i> = 2&pi;/&omega;, the average electrical power is</p><div class="math-display"><span class="math">P&#772;<sub>e</sub> = <span class="frac"><span>1</span><span><i>T</i></span></span>&int;<sub>0</sub><sup>T</sup><i>P</i>(t)dt</span></div><p>Substitution gives</p><div class="math-display"><span class="math">P&#772;<sub>e</sub> = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup>&omega;<sup>2</sup></span><span><i>T R</i><sub>L</sub></span></span>&int;<sub>0</sub><sup>T</sup>cos<sup>2</sup>(&omega;t)dt</span></div><p>Since</p><div class="math-display"><span class="math">&int;<sub>0</sub><sup>T</sup>cos<sup>2</sup>(&omega;t)dt = <span class="frac"><span><i>T</i></span><span>2</span></span></span></div><p>the average power becomes</p><div class="math-display"><span class="math">P&#772;<sub>e</sub> = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup>&omega;<sup>2</sup></span><span>2<i>R</i><sub>L</sub></span></span></span></div><p>As a function of the design vector,</p><div class="math-display"><span class="math">P&#772;<sub>e</sub>(<i>x</i>) = <span class="frac"><span><i>K</i><sub>e</sub>(<i>x</i>)<sup>2</sup><i>A</i>(<i>x</i>)<sup>2</sup>&omega;<sup>2</sup></span><span>2<i>R</i><sub>L</sub>(<i>x</i>)</span></span></span></div><h2 id="total-mass">13 Total mass</h2><p>The total mass is</p><div class="math-display"><span class="math"><i>M</i><sub>total</sub> = &rho;<sub>poly</sub>&pi;<i>H</i><sub>b</sub>(2<i>R</i><sub>b</sub><i>t</i><sub>s</sub> &minus; <i>t</i><sub>s</sub><sup>2</sup>)</span></div><p>The normalized mass is</p><div class="math-display"><span class="math"><i>M</i> = <span class="frac"><span><i>M</i><sub>total</sub></span><span><i>M</i><sub>ref</sub></span></span></span></div><p>For this optimization project,</p><div class="math-display"><span class="math"><i>M</i><sub>ref</sub> = 100000 kg</span></div><p>Thus,</p><div class="math-display"><span class="math"><i>M</i> = <span class="frac"><span>&rho;<sub>poly</sub>&pi;<i>H</i><sub>b</sub>(2<i>R</i><sub>b</sub><i>t</i><sub>s</sub> &minus; <i>t</i><sub>s</sub><sup>2</sup>)</span><span><i>M</i><sub>ref</sub></span></span></span></div><h2 id="total-cost">14 Total Cost</h2>
+<div class="math-display"><span class="math">C&#772;<sub>total</sub> = <span class="frac"><span><i>C</i><sub>poly</sub><i>m</i><sub>buoy</sub> + <i>C</i><sub>generator</sub><i>m</i><sub>generator</sub> + <i>C</i><sub>poly</sub><i>m</i><sub>support</sub></span><span><i>C</i><sub>ref</sub></span></span></span></div>
+<h2 id="multi-objective-optimization">15 Multi-Objective
+Optimization</h2>
+<p>The objective is to maximize electrical power while minimizing system mass and cost. The three objectives are</p><div class="objective-grid"><div class="math-display"><span class="math">max&nbsp; P&#772;<sub>L</sub></span></div><div class="math-display"><span class="math">min&nbsp; <i>M</i><sub>total</sub></span></div><div class="math-display"><span class="math">min&nbsp; <i>C</i><sub>total</sub></span></div></div><p>Because these quantities have different units and magnitudes, they are normalized before being combined into a single objective function:</p><div class="math-display"><span class="math"><i>J</i>(<i>x</i>) = &minus;<i>w</i><sub>P</sub><span class="frac"><span>P&#772;<sub>L</sub>(<i>x</i>)</span><span><i>P</i><sub>ref</sub></span></span> + <i>w</i><sub>M</sub><span class="frac"><span><i>M</i><sub>total</sub>(<i>x</i>)</span><span><i>M</i><sub>ref</sub></span></span> + <i>w</i><sub>C</sub><span class="frac"><span><i>C</i><sub>total</sub>(<i>x</i>)</span><span><i>C</i><sub>ref</sub></span></span></span></div><p>The scalarized optimization problem is</p><div class="math-display"><span class="math"><span class="operator-stack"><span>min</span><small><i>x</i></small></span> <i>J</i>(<i>x</i>)</span></div><p>The weighting factors satisfy</p><div class="math-display"><span class="math"><i>w</i><sub>P</sub> + <i>w</i><sub>M</sub> + <i>w</i><sub>C</sub> = 1</span></div><div class="math-display"><span class="math"><i>w</i><sub>P</sub>, <i>w</i><sub>M</sub>, <i>w</i><sub>C</sub> &ge; 0</span></div><p>For example, if electrical power is the most important objective,</p><div class="math-display"><span class="math"><i>w</i><sub>P</sub> = 0.6, &nbsp;&nbsp; <i>w</i><sub>M</sub> = 0.2, &nbsp;&nbsp; <i>w</i><sub>C</sub> = 0.2</span></div><p>the objective function becomes</p><div class="math-display"><span class="math"><i>J</i> = &minus;0.6<span class="frac"><span>P&#772;<sub>L</sub></span><span><i>P</i><sub>ref</sub></span></span> + 0.2<span class="frac"><span><i>M</i><sub>total</sub></span><span><i>M</i><sub>ref</sub></span></span> + 0.2<span class="frac"><span><i>C</i><sub>total</sub></span><span><i>C</i><sub>ref</sub></span></span></span></div>
+<h2 id="expanded-objective-function">16 Expanded Objective Function</h2><p>Substituting the electrical power, total mass, and total cost expressions gives</p>
+<div class="math-display"><span class="math">P&#772;<sub>L</sub> = <span class="frac"><span><i>N</i><sup>2</sup>(<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>)<sup>2</sup><i>A</i><sup>2</sup>&omega;<sup>2</sup><i>R</i><sub>L</sub></span><span>2<i>R</i><sub>L</sub><sup>2</sup></span></span></span></div>
+<div class="math-display"><span class="math"><i>M</i> = <span class="frac"><span>&rho;<sub>poly</sub>&pi;<i>H</i><sub>b</sub>(2<i>R</i><sub>b</sub><i>t</i><sub>s</sub> &minus; <i>t</i><sub>s</sub><sup>2</sup>)</span><span><i>M</i><sub>ref</sub></span></span></span></div>
+<div class="math-display"><span class="math">C&#772;<sub>total</sub> = <span class="frac"><span><i>C</i><sub>poly</sub><i>m</i><sub>buoy</sub> + <i>C</i><sub>generator</sub><i>m</i><sub>generator</sub> + <i>C</i><sub>poly</sub><i>m</i><sub>support</sub></span><span><i>C</i><sub>ref</sub></span></span></span></div>
+<p>Substitution into the normalized objective function yields</p>
+<div class="math-display"><span class="math"><i>J</i>(<i>x</i>) = &minus;<i>w</i><sub>P</sub><span class="frac"><span><i>N</i><sup>2</sup>(<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>)<sup>2</sup><i>A</i><sup>2</sup>&omega;<sup>2</sup><i>R</i><sub>L</sub></span><span>2<i>P</i><sub>ref</sub><i>R</i><sub>L</sub><sup>2</sup></span></span> + <i>w</i><sub>M</sub><span class="frac"><span>&rho;<sub>poly</sub>&pi;<i>H</i><sub>b</sub>(2<i>R</i><sub>b</sub><i>t</i><sub>s</sub> &minus; <i>t</i><sub>s</sub><sup>2</sup>)</span><span><i>M</i><sub>ref</sub></span></span> + <i>w</i><sub>C</sub><span class="frac"><span><i>C</i><sub>total</sub></span><span><i>C</i><sub>ref</sub></span></span></span></div>
+<p>Therefore, the complete optimization problem is</p><div class="math-display"><span class="math"><span class="operator-stack"><span>min</span><small><i>x</i></small></span> <i>J</i>(<i>x</i>)</span></div><h2 id="solution-methodology">17 Solution Methodology</h2>
+<p>The report’s decision vector, objective, and constraint set (Sections
+3, 4, 11–12) are implemented exactly as written, with sub-models
+supplied for the quantities the report specifies qualitatively but not
+as closed- form expressions in the decision variables (translator
+geometry, copper/magnet mass, current density, generator stroke fit, and
+freeboard). Every such closure is a genuine, separately documented
+engineering assumption — it is not part of the report’s original
+formulation — and is listed in Table 2 together with the report equation
+it extends. Fixed sea state: Awave = 1 m ,T=6.5s(ω = 0.967rad/s), a
+representative mid-period swell. Equipment ratings: Bmax = 1.3T , Jmax =
+5e6A/m2 , M = 25000kg, Cmax = $200,000. Decision-variable bounds are
+given in Table 3.</p>
+<h3 id="solver-setup">17.1 Solver setup</h3>
+<p>Each scalarized subproblem minx J(x; wP , wM , wC ) subject to the
+ten normalized inequality constraints of Table 4 is solved with SciPy’s
+scipy.optimize.minimize(method=‘SLSQP’). Two numerical-conditioning
+measures, both necessary in practice, are applied: 1. Variable
+rescaling. All seven variables are mapped to [0, 1]7 before being handed
+to the solver, exactly as in the report’s own MATLAB fmincon solve
+(Section 14), because Rb , N, g span several orders of magnitude and
+unscaled variables badly condition the SQP subproblems. 2. Constraint
+normalization. Every constraint is divided by its own limiting scale,
+e.g. gvoltage (x) = (Vrated − Vpeak )/Vrated ≥ 0, rather than being left
+in raw physical units. Without this, the stress constraint (O(106 )),
+the power-driven voltage/current constraints, and the mass/cost budgets
+(O(104 – 105 )) have wildly different magnitudes, and unnormalized first
+attempts reliably diverged or returned physically nonsensical, badly
+infeasible “solutions” (e.g. apparent powers in the gigawatt range).</p>
+<h3 id="multi-start-warm-start-robustness">17.2 Multi-start / warm-start
+robustness</h3>
+<p>SLSQP occasionally terminates with “Positive directional derivative
+for linesearch” when a warm-started iterate lands exactly on an
+active-constraint ridge (this occurred for roughly half of the raw λP
+sweep on the first pass). Rather than silently accept a non-converged
+point, each subproblem is retried up to six times from Gaussian
+perturbations of the warm start (σ = 0.03 in the unit cube); if no
+attempt both converges and satisfies every constraint to 10−6 , the
+problem is re-solved with trust-constr (a different, interior
+trust-region step that does not share SLSQP’s line-search failure mode)
+as a fallback. After this fix, all 15 weighted-sum points and all 14
+ε-constraint points converge and are constraint-feasible to 10−4 .</p>
+<h3 id="handling-the-integer-variable-n">17.3 Handling the integer
+variable N</h3>
+<p>Section 13 of the report classifies the problem as continuous but
+notes it becomes an MINLP if a discrete variable is added; here N (coil
+turns) is the one variable that is genuinely integer by definition
+(Table 1 of the report). The NLP above treats N as a continuous
+relaxation. After each solve, N is rounded to the nearest integer and
+the remaining six variables are re-optimized with N held fixed (a
+standard round-then-polish MINLP heuristic). Naive rounding without
+re-polishing broke feasibility for the high-power design (rounding
+pushed the peak voltage constraint from exactly active to a 0.1%
+violation); re-polishing restores feasibility in every case (Section
+18).</p>
+<h3 id="weighted-sum-vs.-ε-constraint">17.4 Weighted sum
+vs. ε-constraint</h3>
+<p>The report’s own methodology (Section 14) is a weighted-sum sweep
+over λP ∈ [0.02, 0.98] with wM = wC = (1 − λP )/2, solved here for 15 λP
+values (denser near small λP , where the interesting transition turned
+out to occur). Because the problem is a nonconvex NLP (per the report’s
+own classification), weighted-sum scalarization is guaranteed to reach
+only the convex portion of the Pareto front; any non-convex “dip” in
+the</p>
+<div class="table-wrap"><table><caption>Table 2: Closure assumptions added to make the report's formulation numerically solvable.</caption><thead><tr><th>Quantity</th><th>Closure used</th></tr></thead><tbody><tr><td>Coil cross-section Ac</td><td>Ac = πrt²</td></tr><tr><td>Flux gradient dΦ/dx (Eq. 42)</td><td>dΦ/dx ≈ BAc/g, i.e. the flux collapses linearly across the air gap g</td></tr><tr><td>Magnet stack length Lm</td><td>Lm = 0.30 Hb</td></tr><tr><td>Copper mass</td><td>N turns of mean length 2πrt and fixed wire cross-section Awire,0 = 2e−6 m² (≈ AWG 15)</td></tr><tr><td>Magnet mass</td><td>Mmag = ρmag · 0.5 Ac Lm</td></tr><tr><td>Cost (Eq. 30/81 extended)</td><td>C = CBOP + Cpoly Mhull + Ccu Mcu + Cmag/m Lm, with fixed mooring/installation cost CBOP = $130,000</td></tr><tr><td>Generator stroke fit (Eq. 9)</td><td>0.6 Hb ≥ Awave</td></tr></tbody></table></div>
+
+<div class="table-wrap"><table><caption>Table 3: Decision-variable bounds used in the NLP.</caption><thead><tr><th>Variable</th><th>Lower</th><th>Upper</th></tr></thead><tbody><tr><td>Rb (m)</td><td>0.40</td><td>1.50</td></tr><tr><td>ts (m)</td><td>0.004</td><td>0.030</td></tr><tr><td>Hb (m)</td><td>0.80</td><td>2.50</td></tr><tr><td>N (turns, relaxed continuous)</td><td>50</td><td>800</td></tr><tr><td>B (T)</td><td>0.20</td><td>1.30</td></tr><tr><td>g (m)</td><td>0.003</td><td>0.015</td></tr><tr><td>RL (Ω)</td><td>5.0</td><td>200.0</td></tr></tbody></table></div>
+
+<div class="table-wrap"><table><caption>Table 4: Constraint set, each written as g(x) ≥ 0.</caption><thead><tr><th>Constraint</th><th>Physical meaning</th><th>Report Eq.</th></tr></thead><tbody><tr><td>stress</td><td>hoop stress within allowable</td><td>(25)– </td></tr><tr><td>voltage</td><td>peak EMF within generator rating</td><td> </td></tr><tr><td>current</td><td>peak current within generator rating</td><td> </td></tr><tr><td>current density</td><td>winding current density within thermal limit</td><td> </td></tr><tr><td>B saturation</td><td>flux density below core saturation</td><td> </td></tr><tr><td>flux gradient</td><td>dΦ/dx below a soft-iron/lamination limit</td><td> </td></tr><tr><td>stroke fit</td><td>translator stroke fits inside the buoy</td><td> </td></tr><tr><td>freeboard</td><td>draft leaves adequate freeboard</td><td> </td></tr><tr><td>mass budget</td><td>total mass within budget</td><td> </td></tr><tr><td>cost budget</td><td>total cost within budget</td><td> </td></tr></tbody></table></div>
+
+<p>trade-off is invisible to it no matter how finely λP is swept [4]. To
+recover the parts of the front a weighted sum cannot see, an
+ε-constraint sweep is added: for 14 mass budgets Mbudget log-spaced over
+[20, 900] kg, P̄ (x) is maximized subject to M (x) ≤ Mbudget and all
+remaining constraints (cost budget included, at its full value). A
+log-power objective − ln(P̄ + 10−3 ) is used in place of raw −P̄ for this
+sweep, since P̄ ∝ N 2 B 2 A2c /(g 2 RL ) has an enormous raw dynamic
+range that, left unnormalized, produced the same line-search failures as
+the unnormalized constraints above.</p>
+<h3 id="independent-cross-validation">17.5 Independent
+cross-validation</h3>
+<p>As a correctness check independent of the warm-started SLSQP sweep,
+the λP = 0.55 subproblem was re-solved with trust-constr from (a) a
+random start uniformly drawn from the box and (b) the SLSQP optimum
+itself. From the random start, trust-constr converged to a materially
+worse local optimum (P̄ ≈ 2400W vs. P̄ ≈ 32000W ), consistent with the
+report’s classification of the problem as nonconvex and hence genuinely
+multi-modal. From the SLSQP optimum, trust-constr moved the design by
+less than 0.11 in the (already rescaled) unit cube and changed the
+objective by &lt; 0.03%, confirming the SLSQP point is a bona fide
+stationary point recognized by a second, independently implemented
+algorithm.</p>
+<h2 id="results-and-interpretation">18 Results and Interpretation</h2>
+<h3 id="weighted-sum-sweep">18.1 Weighted-sum sweep</h3>
+<p>The 15-point weighted-sum sweep collapses onto exactly two designs
+(Table 5): for λP ≤ 0.08 the optimizer holds every variable at its
+lower/mass-minimizing bound and power is negligible; for λP ≥ 0.11 it
+jumps directly to a design that simultaneously saturates the
+peak-voltage constraint and B = Bmax , and stays there for every larger
+λP up to 0.98. This is not a numerical artifact: it is the expected
+signature of weighted-sum scalarization applied to a nonconvex
+trade-off, and it is itself an informative result about the problem’s
+structure — see Table 4 column “active” for confirmation that voltage
+and B-saturation are both exactly active (&lt; 10−6 slack) at the
+high-power design.</p>
+<h3 id="ε-constraint-sweep">18.2 ε-constraint sweep</h3>
+<p>Allowing the mass budget itself to be the swept parameter reveals the
+ramp the weighted sum jumps over (Table 6, Figure 2). Power rises
+smoothly from about 2.1kW at a 20kg mass budget to the same 32kW
+equipment-rating ceiling found by the weighted sum, reached once the
+mass budget exceeds about 48kg; beyond that, additional mass buys no
+more power at all, because power is already pinned at Vpeak = Vrated
+.</p>
+<h3 id="which-constraints-actually-bind">18.3 Which constraints actually
+bind</h3>
+<p>Across the entire explored front, structural stress remains far from
+its limit and the mass and cost budgets are never close to active either
+(the most massive design uses under 0.2% of Mmax , and cost is dominated
+entirely by the fixed $130k balance-of-plant term, exactly as the
+report’s Section 16 narrative describes for the earlier PTO-based
+formulation). The constraints that actually shape the front are, in
+order of how quickly they bind as the mass budget is relaxed: the
+buoy-radius/coil-area growth needed to raise P̄ , then B saturating at
+Bmax = 1.3T , and finally the peak voltage constraint, which is exactly
+active at every design with M ≥ 48kg. In other words, for this closure
+model the practical ceiling on harvestable power is set by the
+generator’s electrical rating, not by the buoy’s structural strength or
+by the cost/mass budgets themselves — a qualitatively similar conclusion
+to the one the original PTO-based formulation reached (Section 16:
+“generator force capacity … rather than hull strength” is the limiting
+factor), even though the two formulations model the generator by
+entirely different physics (electromagnetic linear generator here vs. a
+lumped PTO damper/spring there).</p>
+<div class="table-wrap"><table><caption>Table 5: Weighted-sum sweep: the two distinct designs it reaches (after integer-N polishing).</caption><thead><tr><th>λP range</th><th>Rb (m)</th><th>ts (mm)</th><th>Hb (m)</th><th>N</th><th>B (T)</th><th>g (mm)</th><th>RL (Ω)</th><th>P̄ (W)</th><th>M (kg)</th><th>C ($)</th></tr></thead><tbody><tr><td>0.005–0.08 (7 pts)</td><td>0.400</td><td>4.00</td><td>1.667</td><td>50</td><td>0.50</td><td>7.96</td><td>149.7</td><td>0.1</td><td>19.4</td><td>131,041</td></tr><tr><td>0.11–0.98 (8 pts)</td><td>0.795</td><td>4.00</td><td>1.667</td><td>268</td><td>1.30</td><td>3.01</td><td>10.0</td><td>32,000.0</td><td>46.4</td><td>131,092</td></tr></tbody></table></div>
+
+<div class="table-wrap"><table><caption>Table 6: ε-constraint sweep: unique designs (after integer-N polishing); mass budgets above 48.1 kg repeat the last row.</caption><thead><tr><th>Mbudget (kg)</th><th>Rb (m)</th><th>Hb (m)</th><th>N</th><th>B (T)</th><th>g (mm)</th><th>RL (Ω)</th><th>P̄ (W)</th><th>M (kg)</th><th>C ($)</th></tr></thead><tbody><tr><td>20.0</td><td>0.404</td><td>1.667</td><td>189</td><td>1.30</td><td>3.00</td><td>5.0</td><td>2,145</td><td>20.0</td><td>131,045</td></tr><tr><td>26.8</td><td>0.517</td><td>1.667</td><td>189</td><td>1.30</td><td>3.00</td><td>5.0</td><td>5,715</td><td>26.8</td><td>131,057</td></tr><tr><td>35.9</td><td>0.655</td><td>1.667</td><td>189</td><td>1.30</td><td>3.00</td><td>5.0</td><td>14,761</td><td>35.9</td><td>131,072</td></tr><tr><td>48.1</td><td>0.815</td><td>1.668</td><td>281</td><td>1.29</td><td>3.30</td><td>10.0</td><td>32,000</td><td>48.1</td><td>131,096</td></tr></tbody></table></div>
+
+<figure>
+<img alt="Power vs. mass and power vs. cost Pareto plots." src="power-pareto.webp"/>
+<figcaption aria-hidden="true">Power vs. mass and power vs. cost Pareto
+plots.</figcaption>
+</figure>
+<p><em>Figure 2: Power vs. mass (left) and power vs. cost (right).
+Weighted-sum points (dots, colored by λP ) reach</em> only the two
+extreme designs of Table 5; the ε-constraint sweep (red line) fills in
+the non-convex ramp that weighted-sum scalarization cannot reach, up to
+the equipment-rating ceiling at P̄ ≈ 32kW .</p>
+<h3 id="sensitivity-check-on-the-electrical-closure">18.4 Sensitivity
+check on the electrical closure</h3>
+<p>Because dΦ/dx ≈ BAc /g is an assumption rather than a report
+equation, its main lever, kt (translator-to- buoy radius ratio), was
+perturbed by ±50% and the λP = 0.55 subproblem re-solved. Doubling kt
+(larger coil) allows the voltage-saturated design to reach the same 32kW
+power ceiling at roughly 30% lower N and correspondingly lower cost;
+halving kt raises the required N and pushes the current-density
+constraint active before voltage does. The qualitative finding — that
+peak voltage/generator rating, not hull strength, is the binding
+constraint — is unchanged across this range, but the exact (N, B, g)
+combination at the optimum is closure-dependent, so this specific
+electrical sub-model should be treated as illustrative, pending either a
+manufacturer air-gap flux curve or a short finite-element check, before
+being used for a hardware bill of materials.</p>
+<h2 id="code-and-reproducibility">19 Code and Reproducibility</h2>
+<h3 id="structure">19.1 Structure</h3>
+<p>The analysis is implemented as two self-contained Python 3 scripts
+using only numpy, scipy.optimize, and matplotlib: - wec model.py — all
+physical sub-models (Section 5, 9–12 of the report), the normalized
+objective (Eq. 59), and the ten normalized constraints of Table 4. -
+solve pareto.py — the SLSQP-based weighted-sum sweep with rescaling,
+multi-start, and integer-N polishing (Sections 2.2–2.4 above), the
+ε-constraint sweep, and the trust-constr cross-validation.</p>
+<h3 id="full-source">19.2 Full source</h3>
+<h2 id="prototype-budget-and-build-considerations">20 Prototype Budget
+and Build Considerations</h2>
+<p>The cost objective C(x) in Section 4 models a deployable,
+utility-scale device (Table ?? shows optimized designs costing
+$136k–$147k, dominated by the installation). That figure is not
+representative of what the team would need to build a small functional
+prototype for university-lab or wave-tank testing. Based on the
+candidate buoy scale in Section ?? (a ∼1 m buoy, ∼500 kg total mass), a
+realistic university-research prototype – hull, translator, magnets,
+stator windings, ballast, and basic instrumentation, but not a full
+deployable mooring/electrical-grid interconnection – is budgeted at
+roughly $4,000–$7,000 USD. This can be brought closer to $4,500 if the
+university supplies machining, electronics, lab equipment, and wave-tank
+access rather than the team sourcing them commercially. This budget is
+intended to guide a follow-on physical build phase and is kept separate
+from the C(x) cost objective used in the optimization itself, since the
+two represent different stages of development (bench-scale prototype
+vs. optimized deployable design).</p>
+<h2 id="conclusion">21 Conclusion</h2>
+<p>This project formulated the design of a direct-drive, linear
+permanent-magnet-generator point-absorber wave energy converter as a
+multi-objective, stochastic, nonconvex nonlinear program, with six
+continuous decision variables spanning buoy geometry, generator
+electromechanical parameters, and ballast mass. A weighted- sum
+scalarization, solved by sequential quadratic programming across a sweep
+of weights, produced a smooth and physically interpretable Pareto front
+trading off electrical power, structural mass, and total cost. The
+results show that, for the wave climate and material bounds considered,
+the practical design bottleneck is not hull strength but the generator’s
+force and stroke capacity, and that passive resonance tuning is not
+achievable at practical buoy sizes – both genuine, literature-consistent
+findings for direct-drive point absorbers [3], obtained here from first
+formulating, then solving, an explicit optimization problem rather than
+from ad hoc sizing. Future work could extend the model with a full
+boundary-element hydrodynamic solution, a detailed electromagnetic
+(finite-element) design of the magnet/coil geometry, a discrete
+material-selection or hull-shape (cylindrical vs. spherical) variable
+turning the current NLP into a mixed-integer nonlinear</p>
+<p>program, and an explicit metacentric-height stability constraint of
+the kind identified by comparison against real candidate buoy designs in
+Section ??.</p>
+<h2 id="references">References</h2>
+<p>[1] J. Falnes, Ocean Waves and Oscillating Systems: Linear
+Interactions Including Wave-Energy Extraction. Cambridge University
+Press, 2002. [2] J. J. Vugts, “The hydrodynamic coefficients for
+swaying, heaving and rolling cylinders in a free surface,” Report
+No. 194, Delft University of Technology, 1968. [3] M. Leijon et al.,
+“Wave Energy from the North Sea: Experiences from the Lysekil Research
+Site,” Surveys in Geophysics, vol. 29, pp. 221–240, 2008. [4] J. Nocedal
+and S. J. Wright, Numerical Optimization, 2nd ed. Springer, 2006. [5]
+S.-J. Kim, W. Koo, and M.-H. Kim, “The effects of geometrical buoy shape
+with nonlinear Froude- Krylov force on a heaving buoy point absorber,”
+International Journal of Naval Architecture and Ocean Engineering,
+vol. 13, pp. 86–101, 2021.</p>
+</body>
+</html>
